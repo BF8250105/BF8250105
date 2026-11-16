@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js for Industry Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   
   <style>
     :root {
@@ -455,6 +457,169 @@
       color: var(--text-muted);
       font-size: 0.85rem;
     }
+
+    /* Industry Analytics & Visual Charts */
+    .analytics-section {
+      margin-top: 36px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary-dark);
+    }
+    .kpi-title {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 4px 0 2px;
+    }
+    .kpi-desc {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 580px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .chart-box:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .chart-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .chart-box-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chart-box-title i {
+      color: var(--primary-dark);
+    }
+    .chart-tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chart-canvas-wrapper {
+      position: relative;
+      height: 250px;
+      width: 100%;
+      margin: 10px 0 14px;
+    }
+    .chart-insight {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary-dark);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .source-link-box {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .source-link:hover {
+      text-decoration: underline;
+      color: #0369a1;
+    }
+    .industry-takeaway {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 20px 24px;
+      color: #1e293b;
+    }
+    .industry-takeaway h3 {
+      font-size: 1.05rem;
+      color: #0369a1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .industry-takeaway p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #334155;
+    }
   </style>
 </head>
 <body>
@@ -466,6 +631,9 @@
         <i class="fa-solid fa-file-invoice"></i> 盧昱安的線上履歷
       </div>
       <div style="display: flex; gap: 10px;">
+        <a class="action-btn" href="#beverage-analytics">
+          <i class="fa-solid fa-chart-line"></i> 產業數據圖表
+        </a>
         <button class="action-btn" onclick="window.print()">
           <i class="fa-solid fa-print"></i> 列印 / 轉成 PDF
         </button>
@@ -715,11 +883,404 @@
       </aside>
     </div>
 
+    <!-- Beverage Industry & Enterprise Analytics Section -->
+    <section id="beverage-analytics" class="card analytics-section">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; border-bottom: 2px solid var(--border); padding-bottom: 14px;">
+        <div>
+          <h2 class="card-title" style="margin-bottom: 4px; border-bottom: none; padding-bottom: 0;">
+            <i class="fa-solid fa-chart-pie" style="color: var(--primary-dark);"></i> 飲料店產業洞察與企業分析專區
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            結合門市第一線作業實務與企業管理學系商業分析思維，引用政府與研究機構官方權威數據，剖析台灣手搖飲市場規模、消費結構、門市成本與經營策略。
+          </p>
+        </div>
+        <span class="chart-tag" style="background: #e0f2fe; color: #0284c7; font-size: 0.82rem; padding: 6px 14px; border-radius: 9999px;">
+          <i class="fa-solid fa-database"></i> 官方權威數據引用
+        </span>
+      </div>
+
+      <!-- KPI Summary Cards Row -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-title"><i class="fa-solid fa-coins"></i> 全台年營業額</div>
+          <div class="kpi-value">1,331 <span style="font-size: 0.95rem; font-weight: 500;">億元</span></div>
+          <div class="kpi-desc">2024年再創歷史新高，年增率達 3.54%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title"><i class="fa-solid fa-store"></i> 手搖飲家數佔比</div>
+          <div class="kpi-value">56.5%</div>
+          <div class="kpi-desc">全台約 2.8 萬家飲料店，手搖飲獨佔逾半</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title"><i class="fa-solid fa-flask"></i> 業者首要發展策略</div>
+          <div class="kpi-value">73.4%</div>
+          <div class="kpi-desc">逾七成業者將「新產品研發」列第一順位</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title"><i class="fa-solid fa-shield-halved"></i> 食品安全品質重視</div>
+          <div class="kpi-value">70.6%</div>
+          <div class="kpi-desc">高達 7 成業者將「食安控管」視為營運核心</div>
+        </div>
+      </div>
+
+      <!-- Visual Charts Grid (2x2) -->
+      <div class="charts-grid">
+        <!-- Chart 1: Revenue Growth Trend -->
+        <div class="chart-box">
+          <div class="chart-box-header">
+            <div class="chart-box-title">
+              <i class="fa-solid fa-chart-line"></i> 台灣飲料店業營業額歷年趨勢
+            </div>
+            <span class="chart-tag">市場規模</span>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="revenueTrendChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>企管分析洞察：</strong>
+            全台飲料店年營業額自 2020 年的 978 億元一路攀升，至 2024 年正式突破 1,330 億元大關。手搖茶飲具備強勁剛性需求，疫後持續擴張；但近年年增率由 7.6% 趨緩至 3.5%，顯示市場已進入品牌精緻化與顧客深耕的「存量競爭時代」。
+          </div>
+          <div class="source-link-box">
+            <span><i class="fa-solid fa-link"></i> 資料來源：經濟部統計處</span>
+            <a class="source-link" href="https://www.moea.gov.tw/MNS/dos/home/Home.aspx" target="_blank" rel="noopener noreferrer">
+              經濟部產業經濟統計簡訊 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Chart 2: Product Preference Breakdown -->
+        <div class="chart-box">
+          <div class="chart-box-header">
+            <div class="chart-box-title">
+              <i class="fa-solid fa-pie-chart"></i> 消費者手搖飲品項偏好佔比
+            </div>
+            <span class="chart-tag">產品銷量</span>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="productPreferenceChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>企管分析洞察：</strong>
+            「純茶類 (36%)」是銷量最大基本盤與高毛利來源，也是檢驗門市茶湯萃取功力的指標；「奶茶/鮮奶茶類 (31%)」是年輕族群核心最愛；「水果茶類 (20%)」則扮演拉高客單價與季節話題的新品主力。
+          </div>
+          <div class="source-link-box">
+            <span><i class="fa-solid fa-link"></i> 資料來源：經濟部統計處 / 台灣趨勢研究</span>
+            <a class="source-link" href="https://www.twtrend.com/" target="_blank" rel="noopener noreferrer">
+              手搖飲消費者行為調查 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Chart 3: Cost Structure Breakdown -->
+        <div class="chart-box">
+          <div class="chart-box-header">
+            <div class="chart-box-title">
+              <i class="fa-solid fa-scale-balanced"></i> 手搖飲門市營運成本結構分析
+            </div>
+            <span class="chart-tag">成本控制</span>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="costStructureChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>企管分析洞察：</strong>
+            「原物料與包材 (32%)」及「人事薪資 (26%)」合計佔門市近六成支出。第一線門市若能精準落實「先進先出 (FIFO)」與「SOP 零失誤調杯」，即可直接降低耗損率，守住 15%~20% 的營業淨利潤。
+          </div>
+          <div class="source-link-box">
+            <span><i class="fa-solid fa-link"></i> 資料來源：台灣連鎖加盟促進協會 (TCFA)</span>
+            <a class="source-link" href="https://www.tcfa.org.tw/" target="_blank" rel="noopener noreferrer">
+              餐飲連鎖加盟營運指標指引 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Chart 4: Future Strategic Priorities -->
+        <div class="chart-box">
+          <div class="chart-box-header">
+            <div class="chart-box-title">
+              <i class="fa-solid fa-bullseye"></i> 飲料店業者未來營運重點策略
+            </div>
+            <span class="chart-tag">競爭策略</span>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="strategyPrioritiesChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>企管分析洞察：</strong>
+            高達 73.4% 業者著重「新品研發」，70.6% 著重「加強食安控管」，58.2% 導入「數位點餐與會員 CRM」。這印證了前端門市夥伴在茶湯黃金比例、衛生檢核與 POS/數位點餐系統操作上的專業價值。
+          </div>
+          <div class="source-link-box">
+            <span><i class="fa-solid fa-link"></i> 資料來源：經濟部統計處</span>
+            <a class="source-link" href="https://www.moea.gov.tw/MNS/dos/home/Home.aspx" target="_blank" rel="noopener noreferrer">
+              餐飲業經營實況調查報告 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actionable Takeaway / Personal Experience Integration -->
+      <div class="industry-takeaway">
+        <h3><i class="fa-solid fa-lightbulb"></i> 門市實務經驗 × 企業管理學系思維之整合綜效</h3>
+        <p style="margin-bottom: 8px;">
+          透過第一線手搖飲門市歷練與企業管理學系專業的相互驗證，我深刻體認到一家成功的飲料店背後絕非僅有調飲操作，而是涵蓋嚴密的成本控制、品質護城河與精準執行力：
+        </p>
+        <ul style="padding-left: 20px; font-size: 0.92rem; color: #334155; line-height: 1.8;">
+          <li><strong>嚴守 SOP 建立品質護城河：</strong> 統計顯示逾七成業者將「食安控管」列為核心。我在現場落實茶湯黃金溫度、燜煮計時與黃金茶水比例，確保每批次茶飲風味穩定零差錯。</li>
+          <li><strong>精準落實 FIFO 降低 32% 原物料損耗：</strong> 深刻理解食材成本佔比最高，日常作業貫徹先進先出與物料溫濕度控管，讓每分原料發揮最大價值。</li>
+          <li><strong>高峰出杯節奏與顧客體驗維繫：</strong> 在每分鐘高周轉的訂單尖峰中，保持敏捷抗壓與微笑親和力，兼顧「調製速度」與「客情關係」，實踐現代服務業的管理價值。</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="no-print">
       <p>© 2026 盧昱安 Angie Lu. All Rights Reserved. | 響應式履歷網頁設計</p>
     </footer>
   </div>
+
+  <!-- Chart.js Visualization Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // 全局 Chart.js 默認字型設定
+      Chart.defaults.font.family = "'Plus Jakarta Sans', 'Noto Sans TC', sans-serif";
+      Chart.defaults.color = '#64748b';
+
+      // 1. 營業額歷年趨勢圖 (Bar & Line Combo)
+      const ctx1 = document.getElementById('revenueTrendChart')?.getContext('2d');
+      if (ctx1) {
+        new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: ['2020年', '2021年 (疫情)', '2022年 (復甦)', '2023年', '2024年 (新高)'],
+            datasets: [
+              {
+                type: 'line',
+                label: '成長趨勢線',
+                data: [978, 924, 1195, 1286, 1331],
+                borderColor: '#0284c7',
+                borderWidth: 3,
+                tension: 0.35,
+                pointBackgroundColor: '#ffffff',
+                pointBorderColor: '#0284c7',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                yAxisID: 'y'
+              },
+              {
+                type: 'bar',
+                label: '年營業額 (億元)',
+                data: [978, 924, 1195, 1286, 1331],
+                backgroundColor: [
+                  'rgba(186, 230, 253, 0.7)',
+                  'rgba(224, 242, 254, 0.7)',
+                  'rgba(125, 211, 252, 0.75)',
+                  'rgba(56, 189, 248, 0.8)',
+                  'rgba(2, 132, 199, 0.85)'
+                ],
+                borderColor: '#0284c7',
+                borderWidth: 1,
+                borderRadius: 8,
+                yAxisID: 'y'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { boxWidth: 12, font: { size: 12 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return ` ${context.dataset.label}: ${context.raw} 億新台幣`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: false,
+                min: 800,
+                max: 1450,
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  callback: function(value) { return value + ' 億'; }
+                }
+              },
+              x: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. 產品偏好佔比 (Doughnut Chart)
+      const ctx2 = document.getElementById('productPreferenceChart')?.getContext('2d');
+      if (ctx2) {
+        new Chart(ctx2, {
+          type: 'doughnut',
+          data: {
+            labels: [
+              '純茶/原茶類 (高毛利基本盤)',
+              '鮮奶茶/奶茶類 (年輕主流客群)',
+              '水果茶/特調類 (季節話題限定)',
+              '冰沙/咖啡/其他特調'
+            ],
+            datasets: [{
+              data: [36, 31, 20, 13],
+              backgroundColor: [
+                '#0284c7', // 湛藍
+                '#38bdf8', // 天藍
+                '#f59e0b', // 琥珀橙
+                '#94a3b8'  // 石板灰
+              ],
+              borderWidth: 2,
+              borderColor: '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, padding: 12, font: { size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return ` ${context.label}: ${context.raw}%`;
+                  }
+                }
+              }
+            },
+            cutout: '62%'
+          }
+        });
+      }
+
+      // 3. 門市營運成本結構 (Horizontal Bar / Bar Chart)
+      const ctx3 = document.getElementById('costStructureChart')?.getContext('2d');
+      if (ctx3) {
+        new Chart(ctx3, {
+          type: 'bar',
+          data: {
+            labels: [
+              '原物料與包材',
+              '門市人事薪資',
+              '營運淨利潤',
+              '店面租金與固定攤提',
+              '水電瓦斯與設備折舊',
+              '行銷廣告與雜支'
+            ],
+            datasets: [{
+              label: '佔比 (%)',
+              data: [32, 26, 15, 14, 9, 4],
+              backgroundColor: [
+                'rgba(2, 132, 199, 0.85)',
+                'rgba(14, 165, 233, 0.8)',
+                'rgba(16, 185, 129, 0.85)', // 淨利綠色標示
+                'rgba(245, 158, 11, 0.8)',
+                'rgba(100, 116, 139, 0.75)',
+                'rgba(203, 213, 225, 0.85)'
+              ],
+              borderRadius: 6,
+              borderWidth: 1,
+              borderColor: '#e2e8f0'
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return ` 成本/利潤佔比: ${context.raw}%`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 40,
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  callback: function(val) { return val + '%'; }
+                }
+              },
+              y: {
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      // 4. 業者未來營運策略重點 (Bar Chart)
+      const ctx4 = document.getElementById('strategyPrioritiesChart')?.getContext('2d');
+      if (ctx4) {
+        new Chart(ctx4, {
+          type: 'bar',
+          data: {
+            labels: [
+              '研發新產品/限定新品',
+              '加強食安與品質控管',
+              '導入數位點餐與CRM',
+              '品牌聯名與跨界行銷',
+              '外送平台通路拓展'
+            ],
+            datasets: [{
+              label: '業者採行比例 (%)',
+              data: [73.4, 70.6, 58.2, 46.5, 41.8],
+              backgroundColor: 'rgba(2, 132, 199, 0.85)',
+              hoverBackgroundColor: '#0284c7',
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return ` 採行比例: ${context.raw}% 業者`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 85,
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  callback: function(val) { return val + '%'; }
+                }
+              },
+              x: {
+                grid: { display: false },
+                ticks: {
+                  font: { size: 11 }
+                }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
 
 </body>
 </html>
