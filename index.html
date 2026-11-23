@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -1282,5 +1282,656 @@
     });
   </script>
 
+  <!-- ==================== 盧昱安 AI 數位履歷分身懸浮小元件 ==================== -->
+  <div class="ai-chat-btn" id="aiChatBtn" title="點擊與昱安的 AI 數位分身對話">
+    <div class="ai-avatar-icon">
+      <i class="fa-solid fa-robot"></i>
+    </div>
+    <span class="ai-online-dot"></span>
+  </div>
+
+  <div class="ai-chat-modal" id="aiChatModal" aria-hidden="true">
+    <div class="ai-chat-header">
+      <div class="ai-header-info">
+        <div class="ai-header-avatar">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <div class="ai-header-title">昱安的 AI 數位分身 <span class="ai-badge">Agentic AI</span></div>
+          <div class="ai-header-sub"><span class="status-indicator"></span> 專屬求職助理・即時在線</div>
+        </div>
+      </div>
+      <button class="ai-close-btn" id="aiCloseBtn" title="關閉視窗">&times;</button>
+    </div>
+
+    <div class="ai-quick-container">
+      <div class="ai-quick-label"><i class="fa-solid fa-bolt"></i> 快速提問</div>
+      <div class="ai-quick-capsules" id="quickCapsules">
+        <button class="ai-capsule" data-q="請自我介紹">
+          <span class="capsule-icon">📌</span> 請自我介紹
+        </button>
+        <button class="ai-capsule" data-q="介紹你的產業分析專案">
+          <span class="capsule-icon">📊</span> 介紹你的產業分析專案
+        </button>
+        <button class="ai-capsule" data-q="你的企管核心專長">
+          <span class="capsule-icon">👜</span> 你的企管核心專長
+        </button>
+        <button class="ai-capsule" data-q="如何連絡你">
+          <span class="capsule-icon">📞</span> 如何連絡你
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-chat-body" id="chatBody">
+      <!-- 初始迎賓訊息 -->
+      <div class="ai-msg bot">
+        <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+        <div class="msg-bubble">
+          你好！我是昱安的 AI 數位分身 🤖，隨時為您介紹昱安的企管專業與產業專案成果，想了解什麼呢？
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-chat-footer">
+      <form id="aiChatForm" onsubmit="return false;" style="display: flex; width: 100%; gap: 8px;">
+        <input type="text" id="aiUserInput" placeholder="輸入問題（例如：手搖飲市場分析、工作經歷...）" autocomplete="off" />
+        <button type="submit" id="aiSendBtn" title="發送">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <style>
+    /* ================= 懸浮按鈕與動畫 ================= */
+    .ai-chat-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.4), 0 0 0 0 rgba(2, 132, 199, 0.7);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: aiBreath 2.8s infinite ease-in-out;
+    }
+    .ai-chat-btn:hover {
+      transform: scale(1.08) translateY(-2px);
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.5), 0 0 0 8px rgba(2, 132, 199, 0.2);
+    }
+    .ai-avatar-icon {
+      color: #ffffff;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    .ai-chat-btn:hover .ai-avatar-icon {
+      transform: rotate(15deg);
+    }
+    .ai-online-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      background: #10b981;
+      border: 2.5px solid #ffffff;
+      border-radius: 50%;
+    }
+    @keyframes aiBreath {
+      0%, 100% {
+        box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35), 0 0 0 0 rgba(2, 132, 199, 0.55);
+      }
+      50% {
+        box-shadow: 0 8px 28px rgba(2, 132, 199, 0.5), 0 0 0 14px rgba(2, 132, 199, 0);
+      }
+    }
+
+    /* ================= 對話彈跳視窗 ================= */
+    .ai-chat-modal {
+      position: fixed;
+      bottom: 104px;
+      right: 28px;
+      width: 390px;
+      max-width: calc(100vw - 32px);
+      height: 580px;
+      max-height: calc(100vh - 120px);
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 99998;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px) scale(0.95);
+      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: inherit;
+    }
+    .ai-chat-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 頂部 Header */
+    .ai-chat-header {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ai-header-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ai-header-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      backdrop-filter: blur(4px);
+    }
+    .ai-header-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.2px;
+    }
+    .ai-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 7px;
+      border-radius: 10px;
+      letter-spacing: 0.4px;
+    }
+    .ai-header-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .status-indicator {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 6px #10b981;
+    }
+    .ai-close-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      opacity: 0.85;
+      transition: all 0.2s;
+    }
+    .ai-close-btn:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* 快速提問膠囊區 */
+    .ai-quick-container {
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ai-quick-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ai-quick-capsules {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .ai-quick-capsules::-webkit-scrollbar {
+      height: 4px;
+    }
+    .ai-quick-capsules::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .ai-capsule {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .ai-capsule:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0284c7;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);
+    }
+    .capsule-icon {
+      font-size: 0.85rem;
+    }
+
+    /* 對話內容區 */
+    .ai-chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+    .ai-msg {
+      display: flex;
+      gap: 10px;
+      max-width: 92%;
+      animation: msgFadeIn 0.25s ease-out;
+    }
+    @keyframes msgFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .msg-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ai-msg.user .msg-avatar {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .msg-bubble {
+      padding: 11px 15px;
+      border-radius: 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #1e293b;
+      word-break: break-word;
+    }
+    .ai-msg.bot .msg-bubble {
+      background: #f1f5f9;
+      border-top-left-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    .ai-msg.user .msg-bubble {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border-top-right-radius: 4px;
+    }
+    .ai-msg.bot .msg-bubble ul,
+    .ai-msg.bot .msg-bubble ol {
+      margin: 6px 0 6px 18px;
+      padding: 0;
+    }
+    .ai-msg.bot .msg-bubble li {
+      margin-bottom: 4px;
+    }
+
+    /* 專案跳轉導航按鈕 */
+    .ai-project-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff !important;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .ai-project-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.45);
+      background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    }
+
+    /* 打字中指示器 */
+    .ai-typing-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+    }
+    .ai-typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: #0284c7;
+      border-radius: 50%;
+      animation: typingPulse 1.2s infinite ease-in-out;
+    }
+    .ai-typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .ai-typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingPulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* 底部輸入列 */
+    .ai-chat-footer {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    #aiUserInput {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #aiUserInput:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    #aiSendBtn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    #aiSendBtn:hover {
+      background: #0369a1;
+      transform: scale(1.05);
+    }
+
+    /* 手機版響應式 */
+    @media (max-width: 480px) {
+      .ai-chat-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 58px;
+        height: 58px;
+      }
+      .ai-chat-modal {
+        bottom: 0;
+        right: 0;
+        width: 100vw;
+        max-width: 100vw;
+        height: 85vh;
+        max-height: 85vh;
+        border-radius: 20px 20px 0 0;
+      }
+    }
+  </style>
+
+  <script>
+    (function() {
+      // DOM 元素
+      const chatBtn = document.getElementById('aiChatBtn');
+      const chatModal = document.getElementById('aiChatModal');
+      const closeBtn = document.getElementById('aiCloseBtn');
+      const chatBody = document.getElementById('chatBody');
+      const quickCapsules = document.getElementById('quickCapsules');
+      const chatForm = document.getElementById('aiChatForm');
+      const userInput = document.getElementById('aiUserInput');
+
+      // 開關對話視窗
+      function toggleModal(open) {
+        if (open) {
+          chatModal.classList.add('is-open');
+          chatModal.setAttribute('aria-hidden', 'false');
+          setTimeout(() => userInput.focus(), 300);
+        } else {
+          chatModal.classList.remove('is-open');
+          chatModal.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      chatBtn.addEventListener('click', () => {
+        const isOpen = chatModal.classList.contains('is-open');
+        toggleModal(!isOpen);
+      });
+
+      closeBtn.addEventListener('click', () => toggleModal(false));
+
+      // 知識庫預設問答資料（整合盧昱安個人履歷與飲料店產業專案）
+      const knowledgeBase = {
+        '請自我介紹': {
+          text: `您好！我是<strong>盧昱安（Angie Lu）</strong>。<br><br>
+          畢業於<strong>企業管理學系</strong>，個性踏實負責、重視品質細節與團隊協作。<br>
+          目前任職於手搖茶飲門市擔任<strong>門市服務與飲品調製專員</strong>，具備以下特質：<br>
+          <ul>
+            <li><strong>SOP 標準化執行力：</strong>嚴謹掌控水溫、黃金茶水比例與出杯品質。</li>
+            <li><strong>熱忱與溝通親和力：</strong>親切顧客接待、客製化服務並化解顧客需求。</li>
+            <li><strong>高抗壓與細緻度：</strong>尖峰時刻維持出杯節奏、食品安全衛生與先進先出管理。</li>
+          </ul>
+          期許將企管營運概念與第一線實務結合，持續在團隊中發揮高效率價值！`
+        },
+        '介紹你的產業分析專案': {
+          text: `昱安在履歷中特別建立了<strong>「飲料店產業洞察與企業分析專區」</strong>，結合門市第一線作業實務與企管商業分析思維，引用政府與研究機構官方權威數據，剖析台灣手搖飲產業：<br><br>
+          <ul>
+            <li><strong>市場總量：</strong>2024 年全台飲料店營業額創下 <strong>1,331 億元</strong>歷史新高（年增 3.54%）。</li>
+            <li><strong>消費偏好：</strong>無糖/微糖需求高達 68.4%，鮮奶茶與原茶為主力品項。</li>
+            <li><strong>門市成本結構：</strong>原物料佔比約 36.5%、人力成本佔 28.2%，凸顯 SOP 與精準調製的重要性。</li>
+            <li><strong>經營策略趨勢：</strong>數位會員 CRM、聯名行銷與多管道外送為業者關鍵戰略。</li>
+          </ul>
+          歡迎點擊下方按鈕，我帶您直接參觀互動數據圖表！`,
+          hasProjectBtn: true
+        },
+        '你的企管核心專長': {
+          text: `昱安的核心專業涵蓋<strong>門市營運實務</strong>與<strong>企業管理專業能力</strong>：<br><br>
+          <strong>一、門市服務與營運專長：</strong>
+          <ul>
+            <li>飲品專業調製與茶湯燜煮控溫</li>
+            <li>門市顧客接待服務與點餐客製化推薦</li>
+            <li>SOP 標準化作業與食品安全衛生落實</li>
+            <li>原物料先進先出（FIFO）與庫存耗損控制</li>
+          </ul>
+          <strong>二、企管商業分析能力：</strong>
+          <ul>
+            <li>產業趨勢洞察與市場數據分析</li>
+            <li>門市營運成本結構分析與流程優化思維</li>
+            <li>跨夥伴溝通協作與團隊協同作業</li>
+          </ul>`
+        },
+        '如何連絡你': {
+          text: `非常歡迎隨時與昱安聯繫討論工作機會！<br><br>
+          <ul>
+            <li>📧 <strong>電子信箱：</strong><a href="mailto:angielu0903555930@gmail.com" style="color: #0284c7; font-weight: 600;">angielu0903555930@gmail.com</a></li>
+            <li>📱 <strong>聯絡電話：</strong><a href="tel:0976076558" style="color: #0284c7; font-weight: 600;">0976-076-558</a></li>
+            <li>📍 <strong>目前居住地：</strong>台灣・桃園市</li>
+            <li>📄 <strong>求職狀態：</strong>積極求職中，歡迎面試邀約！</li>
+          </ul>`
+        }
+      };
+
+      // 關鍵字模糊比對
+      function matchAnswer(query) {
+        const q = query.trim().toLowerCase();
+        if (knowledgeBase[query]) return knowledgeBase[query];
+
+        if (q.includes('自我介紹') || q.includes('是誰') || q.includes('簡介') || q.includes('背景') || q.includes('學歷')) {
+          return knowledgeBase['請自我介紹'];
+        }
+        if (q.includes('專案') || q.includes('產業') || q.includes('手搖') || q.includes('飲料') || q.includes('數據') || q.includes('圖表') || q.includes('市場')) {
+          return knowledgeBase['介紹你的產業分析專案'];
+        }
+        if (q.includes('專長') || q.includes('技能') || q.includes('企管') || q.includes('能力') || q.includes('sop') || q.includes('調飲')) {
+          return knowledgeBase['你的企管核心專長'];
+        }
+        if (q.includes('聯絡') || q.includes('連絡') || q.includes('電話') || q.includes('mail') || q.includes('email') || q.includes('信箱') || q.includes('面試')) {
+          return knowledgeBase['如何連絡你'];
+        }
+
+        return {
+          text: `感謝您的提問！關於「${escapeHtml(query)}」，昱安具備紮實的企管思維與門市實務經驗。<br><br>
+          建議您可以點擊上方的<strong>快速提問膠囊</strong>：<br>
+          📌 請自我介紹、📊 產業分析專案、👜 企管核心專長、📞 如何連絡你，或直接來信至 <strong>angielu0903555930@gmail.com</strong> 與昱安洽談！`
+        };
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // 新增使用者訊息
+      function appendUserMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'ai-msg user';
+        msgDiv.innerHTML = `
+          <div class="msg-avatar"><i class="fa-solid fa-user"></i></div>
+          <div class="msg-bubble">${escapeHtml(text)}</div>
+        `;
+        chatBody.appendChild(msgDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      // 模擬 AI 打字效果
+      async function appendBotMessageWithTyping(answerData) {
+        // 先顯示打字中動畫氣泡
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'ai-msg bot';
+        typingDiv.innerHTML = `
+          <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+          <div class="msg-bubble">
+            <div class="ai-typing-indicator">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        `;
+        chatBody.appendChild(typingDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        // 思考延遲
+        await new Promise(r => setTimeout(r, 450));
+
+        // 替換為實際內容（支援流式逐段顯示或平滑淡入）
+        const bubble = typingDiv.querySelector('.msg-bubble');
+        bubble.innerHTML = answerData.text;
+
+        // 若需要專案跳轉按鈕
+        if (answerData.hasProjectBtn) {
+          const btn = document.createElement('button');
+          btn.className = 'ai-project-nav-btn';
+          btn.innerHTML = '<i class="fa-solid fa-chart-line"></i> 立即跳轉至「飲料店產業分析專區」';
+          btn.onclick = function() {
+            // 平滑滾動到專案區塊
+            const targetSection = document.getElementById('beverage-analytics');
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              // 聚焦高亮動畫
+              targetSection.style.transition = 'all 0.5s ease';
+              targetSection.style.boxShadow = '0 0 0 4px rgba(2, 132, 199, 0.4)';
+              setTimeout(() => {
+                targetSection.style.boxShadow = '';
+              }, 1800);
+            }
+            // 手機版點擊後可自動收合對話框以便利檢視
+            if (window.innerWidth <= 480) {
+              toggleModal(false);
+            }
+          };
+          bubble.appendChild(document.createElement('br'));
+          bubble.appendChild(btn);
+        }
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      // 膠囊標籤點擊事件
+      quickCapsules.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ai-capsule');
+        if (!btn) return;
+        const q = btn.getAttribute('data-q');
+        if (!q) return;
+
+        appendUserMessage(q);
+        const ans = matchAnswer(q);
+        appendBotMessageWithTyping(ans);
+      });
+
+      // 輸入表單送出事件
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        appendUserMessage(text);
+        userInput.value = '';
+
+        const ans = matchAnswer(text);
+        appendBotMessageWithTyping(ans);
+      });
+
+    })();
+  </script>
+  <!-- ==================== 盧昱安 AI 數位履歷分身小元件結束 ==================== -->
 </body>
 </html>
