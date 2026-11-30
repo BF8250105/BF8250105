@@ -620,7 +620,178 @@
       line-height: 1.7;
       color: #334155;
     }
-  </style>
+      /* ==================== 專案二：商業損益兩平試算機專屬樣式 ==================== */
+    .bep-dashboard-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-top: 20px;
+    }
+    @media (max-width: 992px) {
+      .bep-dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bep-controls-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .bep-param-group {
+      margin-bottom: 18px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: all 0.2s;
+    }
+    .bep-param-group:hover, .bep-param-group:focus-within {
+      border-color: #38bdf8;
+      box-shadow: 0 2px 8px rgba(2,132,199,0.06);
+    }
+    .bep-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .bep-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bep-num-input {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: right;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', monospace;
+    }
+    .bep-num-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2,132,199,0.15);
+    }
+    .bep-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    .bep-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    .bep-scenario-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .bep-pill {
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .bep-pill:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #f0f9ff;
+    }
+    .bep-pill.active {
+      background: #0284c7;
+      color: white;
+      border-color: #0284c7;
+    }
+    .bep-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .bep-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bep-kpi-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bep-kpi-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: #0284c7;
+    }
+    .bep-kpi-box.profit-healthy::before { background: #059669; }
+    .bep-kpi-box.profit-loss::before { background: #dc2626; }
+    .bep-kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .bep-ai-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 20px;
+    }
+    .bep-ai-box.warning {
+      background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+      border-color: #fecaca;
+    }
+    .bep-sens-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .bep-sens-table th, .bep-sens-table td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .bep-sens-table th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+</style>
 </head>
 <body>
 
@@ -630,9 +801,15 @@
       <div class="brand-name">
         <i class="fa-solid fa-file-invoice"></i> 盧昱安的線上履歷
       </div>
-      <div style="display: flex; gap: 10px;">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <a class="action-btn" href="#beverage-analytics">
-          <i class="fa-solid fa-chart-line"></i> 產業數據圖表
+          <i class="fa-solid fa-chart-pie"></i> 專案一：產業洞察
+        </a>
+        <a class="action-btn" href="#break-even-calculator">
+          <i class="fa-solid fa-calculator"></i> 專案二：損益兩平試算機
+        </a>
+        <a class="action-btn" href="break-even-calculator.html" target="_blank" style="background: #e0f2fe; color: #0284c7; border-color: #bae6fd;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> 獨立試算工具
         </a>
         <button class="action-btn" onclick="window.print()">
           <i class="fa-solid fa-print"></i> 列印 / 轉成 PDF
@@ -887,6 +1064,9 @@
     <section id="beverage-analytics" class="card analytics-section">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; border-bottom: 2px solid var(--border); padding-bottom: 14px;">
         <div>
+          <span style="display: inline-block; background: #e0f2fe; color: #0284c7; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 6px;">
+            【專案成果展示 01】
+          </span>
           <h2 class="card-title" style="margin-bottom: 4px; border-bottom: none; padding-bottom: 0;">
             <i class="fa-solid fa-chart-pie" style="color: var(--primary-dark);"></i> 飲料店產業洞察與企業分析專區
           </h2>
@@ -1029,6 +1209,185 @@
           <li><strong>精準落實 FIFO 降低 32% 原物料損耗：</strong> 深刻理解食材成本佔比最高，日常作業貫徹先進先出與物料溫濕度控管，讓每分原料發揮最大價值。</li>
           <li><strong>高峰出杯節奏與顧客體驗維繫：</strong> 在每分鐘高周轉的訂單尖峰中，保持敏捷抗壓與微笑親和力，兼顧「調製速度」與「客情關係」，實踐現代服務業的管理價值。</li>
         </ul>
+      </div>
+    </section>
+
+        <!-- Project 2: Break-Even & Profit Sensitivity Dynamic Calculator Section -->
+    <section id="break-even-calculator" class="card analytics-section" style="margin-top: 36px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; border-bottom: 2px solid var(--border); padding-bottom: 14px;">
+        <div>
+          <span style="display: inline-block; background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0284c7; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 6px;">
+            【專案成果展示 02】
+          </span>
+          <h2 class="card-title" style="margin-bottom: 4px; border-bottom: none; padding-bottom: 0;">
+            <i class="fa-solid fa-calculator" style="color: var(--primary-dark);"></i> 商業經營損益兩平 & 獲利敏感度動態試算機
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            融合企業管理學系核心 <strong>CVP (Cost-Volume-Profit) 本量利決策模型</strong> 與現代化即時前端技術，針對手搖飲門市、電商美妝與寵物露營區等商業情境，提供 0 延遲動態損益兩平點試算、獲利敏感度矩陣與 AI 企管經營診斷建議。
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="break-even-calculator.html" target="_blank" class="action-btn" style="background: #0284c7; color: white; border-color: #0284c7; font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            <i class="fa-solid fa-up-right-from-square"></i> 開啟全螢幕獨立儀表板
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Preset Scenario Selection -->
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;">
+        <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+          <i class="fa-solid fa-sliders" style="color: var(--primary-dark);"></i> 點擊快速帶入商業主題範本數據：
+        </div>
+        <div class="bep-scenario-pills">
+          <button class="bep-pill active" id="idxPresetBoba" onclick="idxApplyPreset('boba')">
+            <i class="fa-solid fa-mug-hot"></i> 商業手搖茶飲門市 (預設)
+          </button>
+          <button class="bep-pill" id="idxPresetCosmetics" onclick="idxApplyPreset('cosmetics')">
+            <i class="fa-solid fa-spray-can-sparkles"></i> 電商美妝網拍
+          </button>
+          <button class="bep-pill" id="idxPresetGlamping" onclick="idxApplyPreset('glamping')">
+            <i class="fa-solid fa-campground"></i> 寵物友善露營區
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Calculator Grid -->
+      <div class="bep-dashboard-grid">
+        <!-- Left: Control Sliders -->
+        <div class="bep-controls-card">
+          <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+            <span><i class="fa-solid fa-sliders" style="color: #0284c7;"></i> 即時營運參數控制</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">雙向即時連動</span>
+          </div>
+
+          <!-- Price -->
+          <div class="bep-param-group">
+            <div class="bep-label-row">
+              <label for="idxPriceInput"><i class="fa-solid fa-tag" style="color: #0284c7;"></i> 平均售價 (P)</label>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">每件客單價</span>
+            </div>
+            <div class="bep-input-row">
+              <input type="number" id="idxPriceInput" class="bep-num-input" value="150" step="5">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">元/件</span>
+            </div>
+            <input type="range" id="idxPriceSlider" class="bep-slider" min="10" max="600" step="5" value="150">
+          </div>
+
+          <!-- Variable Cost -->
+          <div class="bep-param-group">
+            <div class="bep-label-row">
+              <label for="idxVcInput"><i class="fa-solid fa-box-open" style="color: #f59e0b;"></i> 單位變動成本 (VC)</label>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">食材/包材</span>
+            </div>
+            <div class="bep-input-row">
+              <input type="number" id="idxVcInput" class="bep-num-input" value="60" step="5">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">元/件</span>
+            </div>
+            <input type="range" id="idxVcSlider" class="bep-slider" min="5" max="400" step="5" value="60">
+          </div>
+
+          <!-- Fixed Cost -->
+          <div class="bep-param-group">
+            <div class="bep-label-row">
+              <label for="idxFcInput"><i class="fa-solid fa-building" style="color: #64748b;"></i> 每月固定成本 (FC)</label>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">店租/正職/水電</span>
+            </div>
+            <div class="bep-input-row">
+              <input type="number" id="idxFcInput" class="bep-num-input" value="120000" step="5000">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">元/月</span>
+            </div>
+            <input type="range" id="idxFcSlider" class="bep-slider" min="10000" max="400000" step="5000" value="120000">
+          </div>
+
+          <!-- Estimated Quantity -->
+          <div class="bep-param-group">
+            <div class="bep-label-row">
+              <label for="idxQtyInput"><i class="fa-solid fa-chart-simple" style="color: #10b981;"></i> 預估月銷售量 (Q)</label>
+              <span style="font-size: 0.72rem; color: var(--text-muted);">目標件數</span>
+            </div>
+            <div class="bep-input-row">
+              <input type="number" id="idxQtyInput" class="bep-num-input" value="2000" step="20">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">件/月</span>
+            </div>
+            <input type="range" id="idxQtySlider" class="bep-slider" min="0" max="5000" step="20" value="2000">
+          </div>
+
+          <div id="idxDangerCallout" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; font-size: 0.78rem; font-weight: 600; padding: 10px; border-radius: 8px; margin-top: 10px;">
+            <i class="fa-solid fa-triangle-exclamation"></i> 售價小於等於變動成本！每賣一件虧一件，無法達成損益兩平。
+          </div>
+        </div>
+
+        <!-- Right: KPI Cards + CVP Interactive Chart + AI Recommendations -->
+        <div>
+          <!-- Three Major KPIs -->
+          <div class="bep-kpi-grid">
+            <div class="bep-kpi-box">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);"><i class="fa-solid fa-scale-balanced" style="color: #0284c7;"></i> 損益兩平銷售量</div>
+              <div class="bep-kpi-val" id="idxKpiBepUnits">1,334 <span style="font-size: 0.85rem; font-weight: 500;">件</span></div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);" id="idxKpiBepDaily">日均約 45 件 · 單位毛利 NT$ 90</div>
+            </div>
+
+            <div class="bep-kpi-box">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);"><i class="fa-solid fa-money-bill-wave" style="color: #d97706;"></i> 損益兩平營業額</div>
+              <div class="bep-kpi-val" id="idxKpiBepRev">NT$ 200,000</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);" id="idxKpiCmRatio">邊際貢獻率 60.0%</div>
+            </div>
+
+            <div class="bep-kpi-box profit-healthy" id="idxProfitBox">
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);"><i class="fa-solid fa-sack-dollar" id="idxProfitIcon" style="color: #059669;"></i> 預估月淨利潤 / 虧損</div>
+              <div class="bep-kpi-val" id="idxKpiNetProfit" style="color: #059669;">+ NT$ 60,000</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);" id="idxKpiMos">安全邊際率 +33.3% (穩健)</div>
+            </div>
+          </div>
+
+          <!-- Dynamic CVP Chart Box -->
+          <div style="background: white; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+              <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main);">
+                <i class="fa-solid fa-chart-line" style="color: #0284c7;"></i> 動態損益交叉分析折線圖 (CVP Interactive Chart)
+              </div>
+              <div style="display: flex; gap: 12px; font-size: 0.78rem; font-weight: 600;">
+                <span style="color: #0284c7;"><i class="fa-solid fa-minus"></i> 總營收線</span>
+                <span style="color: #ef4444;"><i class="fa-solid fa-minus"></i> 總成本線</span>
+                <span style="color: #64748b;"><i class="fa-solid fa-ellipsis"></i> 固定成本線</span>
+              </div>
+            </div>
+            <div style="height: 320px; position: relative;">
+              <canvas id="idxCvpChartCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- AI Executive Decision Recommendations Box -->
+          <div class="bep-ai-box" id="idxAiBox">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <div style="font-size: 0.95rem; font-weight: 800; color: #065f46; display: flex; align-items: center; gap: 6px;" id="idxAiTitle">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI 企管經營決策建議摘要
+              </div>
+              <span style="background: #10b981; color: white; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">
+                財務決策顧問模式
+              </span>
+            </div>
+            <div style="font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; color: #065f46;" id="idxAiQuote">
+              目前安全邊際高達 33.3%，營運體質穩健，具備良好的市場淡季抗風險能力！
+            </div>
+            <div style="font-size: 0.85rem; color: #334155; line-height: 1.6;" id="idxAiDetail">
+              <strong>獲利敏感度槓桿提示：</strong>若將平均售價微幅調升 5% (+NT$ 7.5)，每月淨利潤將直接暴增 <strong>NT$ 15,000 元 (+25.0%)</strong>！手搖飲門市原物料佔比約 36.5%，前端同仁嚴守 FIFO 與燜煮計時降低 3% 耗損，等同直接增加數千元純利。
+            </div>
+          </div>
+
+          <!-- Profit Sensitivity Matrix Table -->
+          <div style="background: white; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-top: 20px;">
+            <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">
+              <i class="fa-solid fa-table-cells" style="color: #0284c7;"></i> 獲利敏感度情境速查矩陣 (Profit Sensitivity Matrix)
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
+              交叉模擬「銷售量波動」與「售價微調」下的每月預估淨利潤 (新台幣)：
+            </p>
+            <div style="overflow-x: auto;">
+              <table class="bep-sens-table" id="idxSensTable"></table>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1311,7 +1670,10 @@
           <span class="capsule-icon">📌</span> 請自我介紹
         </button>
         <button class="ai-capsule" data-q="介紹你的產業分析專案">
-          <span class="capsule-icon">📊</span> 介紹你的產業分析專案
+          <span class="capsule-icon">📊</span> 專案一：產業洞察
+        </button>
+        <button class="ai-capsule" data-q="介紹損益兩平試算專案">
+          <span class="capsule-icon">🧮</span> 專案二：損益兩平試算
         </button>
         <button class="ai-capsule" data-q="你的企管核心專長">
           <span class="capsule-icon">👜</span> 你的企管核心專長
@@ -1729,7 +2091,178 @@
         border-radius: 20px 20px 0 0;
       }
     }
-  </style>
+      /* ==================== 專案二：商業損益兩平試算機專屬樣式 ==================== */
+    .bep-dashboard-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+      margin-top: 20px;
+    }
+    @media (max-width: 992px) {
+      .bep-dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bep-controls-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .bep-param-group {
+      margin-bottom: 18px;
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      transition: all 0.2s;
+    }
+    .bep-param-group:hover, .bep-param-group:focus-within {
+      border-color: #38bdf8;
+      box-shadow: 0 2px 8px rgba(2,132,199,0.06);
+    }
+    .bep-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .bep-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .bep-num-input {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: right;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', monospace;
+    }
+    .bep-num-input:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2,132,199,0.15);
+    }
+    .bep-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    .bep-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    .bep-scenario-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .bep-pill {
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .bep-pill:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #f0f9ff;
+    }
+    .bep-pill.active {
+      background: #0284c7;
+      color: white;
+      border-color: #0284c7;
+    }
+    .bep-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .bep-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bep-kpi-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bep-kpi-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: #0284c7;
+    }
+    .bep-kpi-box.profit-healthy::before { background: #059669; }
+    .bep-kpi-box.profit-loss::before { background: #dc2626; }
+    .bep-kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .bep-ai-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 20px;
+    }
+    .bep-ai-box.warning {
+      background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+      border-color: #fecaca;
+    }
+    .bep-sens-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .bep-sens-table th, .bep-sens-table td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+    }
+    .bep-sens-table th {
+      background: #f8fafc;
+      font-weight: 700;
+    }
+</style>
 
   <script>
     (function() {
@@ -1773,6 +2306,19 @@
             <li><strong>高抗壓與細緻度：</strong>尖峰時刻維持出杯節奏、食品安全衛生與先進先出管理。</li>
           </ul>
           期許將企管營運概念與第一線實務結合，持續在團隊中發揮高效率價值！`
+        },
+                '介紹損益兩平試算專案': {
+          hasCalculatorBtn: true,
+          text: `🎯 這是昱安發揮企業管理 <strong>CVP (Cost-Volume-Profit) 本量利決策模型</strong> 所開發的現代化互動專案：<br><br>
+          <strong>【商業經營損益兩平 & 獲利敏感度動態試算機】</strong><br>
+          <ul>
+            <li><strong>實務門市情境：</strong>以商業手搖茶飲門市（預設月固定成本 12 萬、平均售價 150 元、變動成本 60 元）為核心，支援電商美妝與寵物露營區等商業主題。</li>
+            <li><strong>及時參數雙向連動：</strong>提供 4 大直覺滑桿與數字輸入框（售價、單位變動成本、每月固定成本、預估銷售量），拖移時數值即時連動！</li>
+            <li><strong>三大關鍵財務 KPI：</strong>損益兩平銷售量、損益兩平營業額、預估月淨利潤（獲利翡翠綠、虧損警示紅即時變色）。</li>
+            <li><strong>動態損益交叉圖表：</strong>採用 Chart.js 繪製總營收線與總成本線，精準標記損益兩平點 (BEP)。</li>
+            <li><strong>AI 經營決策診斷引擎：</strong>自動依據安全邊際率評估風險健康度，並即時產出獲利敏感度優化建議。</li>
+          </ul>
+          歡迎點擊下方按鈕直接跳轉體驗動態試算！`
         },
         '介紹你的產業分析專案': {
           text: `昱安在履歷中特別建立了<strong>「飲料店產業洞察與企業分析專區」</strong>，結合門市第一線作業實務與企管商業分析思維，引用政府與研究機構官方權威數據，剖析台灣手搖飲產業：<br><br>
@@ -1819,6 +2365,9 @@
 
         if (q.includes('自我介紹') || q.includes('是誰') || q.includes('簡介') || q.includes('背景') || q.includes('學歷')) {
           return knowledgeBase['請自我介紹'];
+        }
+                if (q.includes('兩平') || q.includes('損益') || q.includes('試算') || q.includes('計算機') || q.includes('獲利') || q.includes('毛利') || q.includes('成本') || q.includes('敏感度') || q.includes('專案二') || q.includes('cvp')) {
+          return knowledgeBase['介紹損益兩平試算專案'];
         }
         if (q.includes('專案') || q.includes('產業') || q.includes('手搖') || q.includes('飲料') || q.includes('數據') || q.includes('圖表') || q.includes('市場')) {
           return knowledgeBase['介紹你的產業分析專案'];
@@ -1877,6 +2426,30 @@
         bubble.innerHTML = answerData.text;
 
         // 若需要專案跳轉按鈕
+                // 若需要專案二（損益兩平試算機）跳轉按鈕
+        if (answerData.hasCalculatorBtn) {
+          const btn2 = document.createElement('button');
+          btn2.className = 'ai-project-nav-btn';
+          btn2.style.background = 'linear-gradient(135deg, #0284c7, #0369a1)';
+          btn2.innerHTML = '<i class="fa-solid fa-calculator"></i> 立即跳轉至「專案二：商業損益兩平試算機」';
+          btn2.onclick = function() {
+            const targetSection = document.getElementById('break-even-calculator');
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              targetSection.style.transition = 'all 0.5s ease';
+              targetSection.style.boxShadow = '0 0 0 4px rgba(2, 132, 199, 0.4)';
+              setTimeout(() => {
+                targetSection.style.boxShadow = '';
+              }, 1800);
+            }
+            if (window.innerWidth <= 480) {
+              toggleModal(false);
+            }
+          };
+          bubble.appendChild(document.createElement('br'));
+          bubble.appendChild(btn2);
+        }
+
         if (answerData.hasProjectBtn) {
           const btn = document.createElement('button');
           btn.className = 'ai-project-nav-btn';
@@ -1933,5 +2506,319 @@
     })();
   </script>
   <!-- ==================== 盧昱安 AI 數位履歷分身小元件結束 ==================== -->
+  <!-- Project 2 Break-Even Calculator Interactive Logic -->
+  <script>
+    (function() {
+      const idxScenarios = {
+        boba: { p: 150, vc: 60, fc: 120000, q: 2000, pMax: 600, vcMax: 400, fcMax: 400000, qMax: 5000 },
+        cosmetics: { p: 680, vc: 260, fc: 85000, q: 500, pMax: 2000, vcMax: 1000, fcMax: 300000, qMax: 2000 },
+        glamping: { p: 3200, vc: 800, fc: 250000, q: 150, pMax: 8000, vcMax: 3000, fcMax: 800000, qMax: 600 }
+      };
+
+      let idxCvpChart = null;
+
+      window.idxApplyPreset = function(key) {
+        const s = idxScenarios[key];
+        if (!s) return;
+
+        document.querySelectorAll('.bep-pill').forEach(btn => btn.classList.remove('active'));
+        const activeBtn = document.getElementById(`idxPreset${key.charAt(0).toUpperCase() + key.slice(1)}`);
+        if (activeBtn) activeBtn.classList.add('active');
+
+        const pSlider = document.getElementById('idxPriceSlider');
+        const vcSlider = document.getElementById('idxVcSlider');
+        const fcSlider = document.getElementById('idxFcSlider');
+        const qSlider = document.getElementById('idxQtySlider');
+
+        if (pSlider) pSlider.max = s.pMax;
+        if (vcSlider) vcSlider.max = s.vcMax;
+        if (fcSlider) fcSlider.max = s.fcMax;
+        if (qSlider) qSlider.max = s.qMax;
+
+        document.getElementById('idxPriceInput').value = s.p;
+        if (pSlider) pSlider.value = s.p;
+        document.getElementById('idxVcInput').value = s.vc;
+        if (vcSlider) vcSlider.value = s.vc;
+        document.getElementById('idxFcInput').value = s.fc;
+        if (fcSlider) fcSlider.value = s.fc;
+        document.getElementById('idxQtyInput').value = s.q;
+        if (qSlider) qSlider.value = s.q;
+
+        idxRecalculate();
+      };
+
+      function idxSetupSync(numId, rangeId) {
+        const num = document.getElementById(numId);
+        const range = document.getElementById(rangeId);
+        if (!num || !range) return;
+
+        num.addEventListener('input', () => {
+          let val = parseFloat(num.value) || 0;
+          if (val > parseFloat(range.max)) range.max = val * 1.5;
+          range.value = val;
+          idxRecalculate();
+        });
+
+        range.addEventListener('input', () => {
+          num.value = range.value;
+          idxRecalculate();
+        });
+      }
+
+      function idxRecalculate() {
+        const P = Math.max(0, parseFloat(document.getElementById('idxPriceInput')?.value) || 0);
+        const VC = Math.max(0, parseFloat(document.getElementById('idxVcInput')?.value) || 0);
+        const FC = Math.max(0, parseFloat(document.getElementById('idxFcInput')?.value) || 0);
+        const Q = Math.max(0, parseFloat(document.getElementById('idxQtyInput')?.value) || 0);
+
+        const unitCM = P - VC;
+        const cmRatio = P > 0 ? (unitCM / P) : 0;
+        const isLossPerUnit = unitCM <= 0;
+
+        const dangerEl = document.getElementById('idxDangerCallout');
+        if (dangerEl) dangerEl.style.display = isLossPerUnit ? 'block' : 'none';
+
+        let bepUnits = Infinity;
+        let bepRevenue = Infinity;
+        if (unitCM > 0) {
+          bepUnits = Math.ceil(FC / unitCM);
+          bepRevenue = bepUnits * P;
+        }
+
+        const totalRevenue = Q * P;
+        const totalCost = FC + (Q * VC);
+        const netProfit = totalRevenue - totalCost;
+
+        let marginOfSafetyPercent = 0;
+        if (bepUnits !== Infinity && bepUnits > 0 && Q > 0) {
+          marginOfSafetyPercent = ((Q - bepUnits) / Q) * 100;
+        }
+
+        // Update KPIs
+        const elBepUnits = document.getElementById('idxKpiBepUnits');
+        const elBepDaily = document.getElementById('idxKpiBepDaily');
+        const elBepRev = document.getElementById('idxKpiBepRev');
+        const elCmRatio = document.getElementById('idxKpiCmRatio');
+        const elProfitBox = document.getElementById('idxProfitBox');
+        const elProfitIcon = document.getElementById('idxProfitIcon');
+        const elNetProfit = document.getElementById('idxKpiNetProfit');
+        const elMos = document.getElementById('idxKpiMos');
+
+        if (isLossPerUnit) {
+          if (elBepUnits) elBepUnits.innerHTML = `<span style="color:#dc2626; font-size:1.15rem;">無法兩平</span>`;
+          if (elBepDaily) elBepDaily.textContent = '售價≤變動成本';
+          if (elBepRev) elBepRev.innerHTML = `<span style="color:#dc2626; font-size:1.15rem;">無兩平點</span>`;
+          if (elCmRatio) elCmRatio.textContent = '毛利率 ≤ 0%';
+        } else {
+          if (elBepUnits) elBepUnits.innerHTML = `${bepUnits.toLocaleString()} <span style="font-size:0.85rem; font-weight:500;">件</span>`;
+          const daily = Math.ceil(bepUnits / 30);
+          if (elBepDaily) elBepDaily.textContent = `日均約 ${daily} 件 · 單位毛利 NT$ ${Math.round(unitCM)}`;
+          if (elBepRev) elBepRev.textContent = `NT$ ${Math.round(bepRevenue).toLocaleString()}`;
+          if (elCmRatio) elCmRatio.textContent = `邊際貢獻率 ${(cmRatio * 100).toFixed(1)}%`;
+        }
+
+        const isProfitable = netProfit >= 0;
+        if (elProfitBox) {
+          elProfitBox.className = `bep-kpi-box ${isProfitable ? 'profit-healthy' : 'profit-loss'}`;
+        }
+        if (elProfitIcon) {
+          elProfitIcon.style.color = isProfitable ? '#059669' : '#dc2626';
+        }
+        if (elNetProfit) {
+          elNetProfit.style.color = isProfitable ? '#059669' : '#dc2626';
+          elNetProfit.textContent = `${isProfitable ? '+' : '-'} NT$ ${Math.round(Math.abs(netProfit)).toLocaleString()}`;
+        }
+        if (elMos) {
+          if (isProfitable) {
+            elMos.innerHTML = `<span style="color:#059669; font-weight:600;">安全邊際率 +${marginOfSafetyPercent.toFixed(1)}% (穩健)</span>`;
+          } else {
+            elMos.innerHTML = `<span style="color:#dc2626; font-weight:600;">未達兩平 (尚缺 ${bepUnits !== Infinity ? (bepUnits - Q).toLocaleString() : 'N/A'} 件)</span>`;
+          }
+        }
+
+        // Update AI Advice Box
+        const aiBox = document.getElementById('idxAiBox');
+        const aiQuote = document.getElementById('idxAiQuote');
+        const aiDetail = document.getElementById('idxAiDetail');
+
+        if (isLossPerUnit) {
+          if (aiBox) aiBox.className = 'bep-ai-box warning';
+          if (aiQuote) {
+            aiQuote.style.color = '#991b1b';
+            aiQuote.textContent = `🚨 緊急警訊：單位售價小於變動成本，每多賣一件即虧損 NT$ ${Math.abs(unitCM)}！請立即調升售價或降低變動成本。`;
+          }
+          if (aiDetail) {
+            aiDetail.innerHTML = `<strong>診斷建議：</strong>變動成本偏高（食材包材與手續費佔比 > 100%）。建議重新核算產品配方，或捆綁高毛利品項拉高均價。`;
+          }
+        } else if (netProfit < 0) {
+          const gap = bepUnits - Q;
+          if (aiBox) aiBox.className = 'bep-ai-box warning';
+          if (aiQuote) {
+            aiQuote.style.color = '#991b1b';
+            aiQuote.textContent = `⚠️ 目前未達損益兩平（每月虧損 NT$ ${Math.round(Math.abs(netProfit)).toLocaleString()}），距離損益兩平尚差 ${gap.toLocaleString()} 件！`;
+          }
+          if (aiDetail) {
+            aiDetail.innerHTML = `<strong>三大自救建議：</strong>1. 提升平均客單價（推廣加料、大杯或雙杯組合） 2. 精簡固定支出（評估租金與水電節能） 3. 加強促銷提高平日離峰出杯量。`;
+          }
+        } else {
+          if (aiBox) aiBox.className = 'bep-ai-box';
+          if (aiQuote) {
+            aiQuote.style.color = '#065f46';
+            aiQuote.textContent = `✨ 營運體質健康！目前安全邊際率達 ${marginOfSafetyPercent.toFixed(1)}%，每月穩健獲利 NT$ ${Math.round(netProfit).toLocaleString()}！`;
+          }
+          const priceBoost = Q * (P * 0.05);
+          if (aiDetail) {
+            aiDetail.innerHTML = `<strong>獲利敏感度槓桿提示：</strong>若將平均售價微幅調升 5% (+NT$ ${(P*0.05).toFixed(1)})，每月淨利潤將直接增加 <strong>NT$ ${Math.round(priceBoost).toLocaleString()} 元</strong>！此外落實原物料先進先出 (FIFO) 降低 3% 耗損，等同為門市直接省下數千元純利。`;
+          }
+        }
+
+        renderIdxSensTable(P, VC, FC, Q);
+        renderIdxChart(P, VC, FC, Q, bepUnits);
+      }
+
+      function renderIdxSensTable(baseP, baseVC, baseFC, baseQ) {
+        const table = document.getElementById('idxSensTable');
+        if (!table) return;
+
+        const qRatios = [0.8, 1.0, 1.2];
+        const pRatios = [0.9, 1.0, 1.1];
+
+        let html = `<thead><tr><th>銷量 \\ 售價</th>`;
+        pRatios.forEach(pm => {
+          const pVal = Math.round(baseP * pm);
+          const label = pm === 1.0 ? '基準售價' : `${((pm - 1.0) * 100).toFixed(0)}% (NT$ ${pVal})`;
+          html += `<th>${label}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+
+        qRatios.forEach(qm => {
+          const qVal = Math.round(baseQ * qm);
+          const qLabel = qm === 1.0 ? '基準銷量' : `${qm > 1.0 ? '+' : ''}${((qm - 1.0) * 100).toFixed(0)}% (${qVal}件)`;
+          html += `<tr><td style="font-weight:700; background:#f8fafc;">${qLabel}</td>`;
+
+          pRatios.forEach(pm => {
+            const testP = baseP * pm;
+            const testProfit = (qVal * (testP - baseVC)) - baseFC;
+            const isBase = (qm === 1.0 && pm === 1.0);
+
+            let bg = testProfit >= 0 ? '#f0fdf4' : '#fef2f2';
+            let color = testProfit >= 0 ? '#15803d' : '#b91c1c';
+            let border = isBase ? 'border: 2px solid #0284c7;' : '';
+
+            const sign = testProfit > 0 ? '+' : '';
+            html += `<td style="background:${bg}; color:${color}; font-weight:700; ${border}">${sign}NT$ ${Math.round(testProfit).toLocaleString()}</td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody>`;
+        table.innerHTML = html;
+      }
+
+      function renderIdxChart(P, VC, FC, Q, bepUnits) {
+        const canvas = document.getElementById('idxCvpChartCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        let maxQ = Math.max(Q * 1.6, 2500);
+        if (bepUnits !== Infinity && bepUnits > 0) maxQ = Math.max(maxQ, bepUnits * 1.6);
+        maxQ = Math.ceil(maxQ / 100) * 100;
+
+        const steps = 20;
+        const stepSize = maxQ / steps;
+        const labels = [];
+        const revData = [];
+        const costData = [];
+        const fcData = [];
+
+        for (let i = 0; i <= steps; i++) {
+          const curQ = Math.round(i * stepSize);
+          labels.push(curQ);
+          revData.push(curQ * P);
+          costData.push(FC + (curQ * VC));
+          fcData.push(FC);
+        }
+
+        if (idxCvpChart) {
+          idxCvpChart.destroy();
+        }
+
+        idxCvpChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: '總營收',
+                data: revData,
+                borderColor: '#0284c7',
+                borderWidth: 3,
+                tension: 0.1,
+                pointRadius: 0,
+                pointHoverRadius: 5
+              },
+              {
+                label: '總成本',
+                data: costData,
+                borderColor: '#ef4444',
+                borderWidth: 2.8,
+                tension: 0.1,
+                pointRadius: 0,
+                pointHoverRadius: 5
+              },
+              {
+                label: '固定成本',
+                data: fcData,
+                borderColor: '#94a3b8',
+                borderWidth: 1.5,
+                borderDash: [5, 5],
+                pointRadius: 0,
+                pointHoverRadius: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => `銷量: ${Number(items[0].label).toLocaleString()} 件`,
+                  label: (ctx) => ` ${ctx.dataset.label}: NT$ ${Math.round(ctx.raw).toLocaleString()}`
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  callback: function(val) { return Number(this.getLabelForValue(val)).toLocaleString(); }
+                }
+              },
+              y: {
+                grid: { color: '#f1f5f9' },
+                ticks: {
+                  callback: function(val) {
+                    if (val >= 1000000) return (val / 1000000).toFixed(1) + 'M';
+                    if (val >= 1000) return (val / 1000).toFixed(0) + 'k';
+                    return val;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        idxSetupSync('idxPriceInput', 'idxPriceSlider');
+        idxSetupSync('idxVcInput', 'idxVcSlider');
+        idxSetupSync('idxFcInput', 'idxFcSlider');
+        idxSetupSync('idxQtyInput', 'idxQtySlider');
+        idxRecalculate();
+      });
+    })();
+  </script>
 </body>
 </html>
