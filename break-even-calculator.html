@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
@@ -964,25 +964,19 @@
         </div>
       </div>
 
-      <!-- Quick Preset Scenario Selection -->
-      <div class="scenario-selection-area">
-        <div class="scenario-label">
-          <i class="fa-solid fa-sliders"></i> 快速切換商業主題範本：
+      <!-- Dedicated Business Scenario Banner: 商業手搖茶飲門市 -->
+      <div class="scenario-selection-area" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bae6fd;">
+        <div class="scenario-label" style="color: #0369a1;">
+          <i class="fa-solid fa-mug-hot" style="color: #0284c7;"></i> 商業營運主題：
         </div>
         <div class="scenario-pills">
-          <button class="scenario-pill active" id="btnPresetBoba" onclick="applyPreset('boba')">
-            <i class="fa-solid fa-mug-hot"></i> 精緻手搖茶飲門市 (預設)
-          </button>
-          <button class="scenario-pill" id="btnPresetCosmetics" onclick="applyPreset('cosmetics')">
-            <i class="fa-solid fa-spray-can-sparkles"></i> 電商美妝網拍
-          </button>
-          <button class="scenario-pill" id="btnPresetGlamping" onclick="applyPreset('glamping')">
-            <i class="fa-solid fa-campground"></i> 寵物友善露營區
-          </button>
-          <button class="scenario-pill" id="btnPresetCustom" onclick="applyPreset('custom')">
-            <i class="fa-solid fa-pen-to-square"></i> 自訂專案參數
-          </button>
+          <div class="scenario-pill active" style="background: #0284c7; color: white; border-color: #0284c7; cursor: default; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">
+            <i class="fa-solid fa-store"></i> 商業手搖茶飲門市
+          </div>
         </div>
+        <span style="font-size: 0.82rem; color: #0369a1; font-weight: 500;">
+          以都會區實體手搖茶飲門市為專屬模型，深入剖析出杯量、原料損耗（FIFO）與固定店租成本攤提。
+        </span>
       </div>
 
       <!-- Financial Formulas Strip -->
@@ -1321,54 +1315,19 @@
   <!-- Dynamic Calculator Logic & Chart.js Script -->
   <script>
     // 預設商業主題資料庫 (Presets)
+    // 專屬商業主題：商業手搖茶飲門市
     const SCENARIOS = {
       boba: {
         id: 'boba',
         name: '商業手搖茶飲門市',
         icon: 'fa-mug-hot',
-        desc: '以都會區手搖茶飲實體門市為模型：包含固定店租 4.5 萬、正職員工排班薪資 6.5 萬與水電雜費；變動成本涵蓋優質茶葉、鮮奶、包材與杯蓋提袋。',
+        desc: '以都會區手搖茶飲實體門市為經營模型：每月固定成本 12 萬元包含門市租金 4.5 萬、正職員工排班薪資 6.5 萬與水電雜費；單位變動成本每杯 60 元涵蓋原葉茶湯、鮮奶、封口包材杯提袋與外送抽成分攤；平均售價 150 元，預估月銷售量 2,000 杯。',
         p: 150,
         vc: 60,
         fc: 120000,
         q: 2000,
         sliderLimits: { pMax: 500, vcMax: 300, fcMax: 400000, qMax: 5000 },
         actionTip: '手搖飲門市原物料佔比約 36.5%。建議前端同仁嚴格貫徹<strong>先進先出 (FIFO)</strong> 與茶湯燜煮時間控管，降低 3%~5% 的浪費損耗，等同為門市直接省下數千元純利！'
-      },
-      cosmetics: {
-        id: 'cosmetics',
-        name: '電商美妝網拍',
-        icon: 'fa-spray-can-sparkles',
-        desc: '以 D2C 電商美妝自有品牌為模型：固定成本包含倉儲空間、雲端系統月費與全職客服；變動成本包含批發採購、防撞氣泡包材與物流超商寄件拆分。',
-        p: 680,
-        vc: 260,
-        fc: 85000,
-        q: 500,
-        sliderLimits: { pMax: 2000, vcMax: 1000, fcMax: 300000, qMax: 2000 },
-        actionTip: '美妝電商關鍵在於<strong>客單價與回購率</strong>！建議設計「滿額免運組合包」提升平均客單價，並利用 EDM 與私域流量降低單次獲客成本 (CAC)。'
-      },
-      glamping: {
-        id: 'glamping',
-        name: '寵物友善露營區',
-        icon: 'fa-campground',
-        desc: '以近年熱門之頂級免裝備露營園區為模型：固定成本包含大面積農地租金、常駐管理營長與環境維護；變動成本包含毛孩迎賓禮、寢具高溫消毒與一泊二食食材。',
-        p: 3200,
-        vc: 800,
-        fc: 250000,
-        q: 150,
-        sliderLimits: { pMax: 8000, vcMax: 3000, fcMax: 800000, qMax: 600 },
-        actionTip: '露營休閒業具強烈平假日淡旺季特性。建議推動「平日寵物健行體驗折抵」平衡平日產能，並導入寵物專屬攝影與烘焙周邊創造第二成長曲線。'
-      },
-      custom: {
-        id: 'custom',
-        name: '自訂商業專案',
-        icon: 'fa-pen-to-square',
-        desc: '自由輸入任何實體門市、新創事業或專業服務業的財務參數，即時驗證商業模式可行性與獲利防禦力。',
-        p: 200,
-        vc: 80,
-        fc: 150000,
-        q: 2500,
-        sliderLimits: { pMax: 2000, vcMax: 1000, fcMax: 1000000, qMax: 8000 },
-        actionTip: '依據您的客製商業模式，建議定期檢視固定成本與變動成本的分配比例，維持健康的邊際貢獻率 (>40%) 以確保經營彈性。'
       }
     };
 

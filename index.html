@@ -1223,7 +1223,7 @@
             <i class="fa-solid fa-calculator" style="color: var(--primary-dark);"></i> 商業經營損益兩平 & 獲利敏感度動態試算機
           </h2>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
-            融合企業管理學系核心 <strong>CVP (Cost-Volume-Profit) 本量利決策模型</strong> 與現代化即時前端技術，針對手搖飲門市、電商美妝與寵物露營區等商業情境，提供 0 延遲動態損益兩平點試算、獲利敏感度矩陣與 AI 企管經營診斷建議。
+            融合企業管理學系核心 <strong>CVP (Cost-Volume-Profit) 本量利決策模型</strong> 與現代化即時前端技術，針對商業手搖茶飲門市營運型態，提供 0 延遲動態損益兩平點試算、獲利敏感度矩陣與 AI 企管經營診斷建議。
           </p>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -1233,22 +1233,19 @@
         </div>
       </div>
 
-      <!-- Quick Preset Scenario Selection -->
-      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 20px;">
-        <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-          <i class="fa-solid fa-sliders" style="color: var(--primary-dark);"></i> 點擊快速帶入商業主題範本數據：
+      <!-- Dedicated Business Scenario Banner: 商業手搖茶飲門市 -->
+      <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1px solid #bae6fd; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 0.84rem; font-weight: 700; color: #0369a1; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-mug-hot" style="color: #0284c7;"></i> 專案專屬商業主題：
+          </span>
+          <span class="bep-pill active" style="background: #0284c7; color: white; border-color: #0284c7; cursor: default; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">
+            <i class="fa-solid fa-store"></i> 商業手搖茶飲門市
+          </span>
         </div>
-        <div class="bep-scenario-pills">
-          <button class="bep-pill active" id="idxPresetBoba" onclick="idxApplyPreset('boba')">
-            <i class="fa-solid fa-mug-hot"></i> 商業手搖茶飲門市 (預設)
-          </button>
-          <button class="bep-pill" id="idxPresetCosmetics" onclick="idxApplyPreset('cosmetics')">
-            <i class="fa-solid fa-spray-can-sparkles"></i> 電商美妝網拍
-          </button>
-          <button class="bep-pill" id="idxPresetGlamping" onclick="idxApplyPreset('glamping')">
-            <i class="fa-solid fa-campground"></i> 寵物友善露營區
-          </button>
-        </div>
+        <span style="font-size: 0.8rem; color: #0369a1; font-weight: 500;">
+          以都會區實體手搖茶飲門市為專屬模型，專注門市出杯量、原物料耗損（FIFO）與固定店租成本攤提。
+        </span>
       </div>
 
       <!-- Main Calculator Grid -->
@@ -2312,7 +2309,7 @@
           text: `🎯 這是昱安發揮企業管理 <strong>CVP (Cost-Volume-Profit) 本量利決策模型</strong> 所開發的現代化互動專案：<br><br>
           <strong>【商業經營損益兩平 & 獲利敏感度動態試算機】</strong><br>
           <ul>
-            <li><strong>實務門市情境：</strong>以商業手搖茶飲門市（預設月固定成本 12 萬、平均售價 150 元、變動成本 60 元）為核心，支援電商美妝與寵物露營區等商業主題。</li>
+            <li><strong>實務門市情境：</strong>專屬以<strong>商業手搖茶飲門市</strong>（預設月固定成本 12 萬、平均售價 150 元、變動成本 60 元）為營運模型，專注門市出杯量與獲利平衡。</li>
             <li><strong>及時參數雙向連動：</strong>提供 4 大直覺滑桿與數字輸入框（售價、單位變動成本、每月固定成本、預估銷售量），拖移時數值即時連動！</li>
             <li><strong>三大關鍵財務 KPI：</strong>損益兩平銷售量、損益兩平營業額、預估月淨利潤（獲利翡翠綠、虧損警示紅即時變色）。</li>
             <li><strong>動態損益交叉圖表：</strong>採用 Chart.js 繪製總營收線與總成本線，精準標記損益兩平點 (BEP)。</li>
@@ -2510,9 +2507,7 @@
   <script>
     (function() {
       const idxScenarios = {
-        boba: { p: 150, vc: 60, fc: 120000, q: 2000, pMax: 600, vcMax: 400, fcMax: 400000, qMax: 5000 },
-        cosmetics: { p: 680, vc: 260, fc: 85000, q: 500, pMax: 2000, vcMax: 1000, fcMax: 300000, qMax: 2000 },
-        glamping: { p: 3200, vc: 800, fc: 250000, q: 150, pMax: 8000, vcMax: 3000, fcMax: 800000, qMax: 600 }
+        boba: { p: 150, vc: 60, fc: 120000, q: 2000, pMax: 600, vcMax: 400, fcMax: 400000, qMax: 5000 }
       };
 
       let idxCvpChart = null;
